@@ -5,6 +5,7 @@ const AppointmentSection = () => {
     nombre: "",
     correo: "",
     direccion: "",
+    fecha: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -12,7 +13,7 @@ const AppointmentSection = () => {
   };
 
   return (
-    <section className="bg-lao-dark text-primary-foreground">
+    <section id="appointment" className="bg-lao-dark text-primary-foreground">
       <div className="max-w-4xl mx-auto px-6 py-24 md:py-36">
         {/* Location */}
         <div className="text-center mb-16 md:mb-24">
@@ -48,6 +49,16 @@ const AppointmentSection = () => {
           </div>
           <div>
             <input
+              type="date"
+              name="direccion"
+              value={form.direccion}
+              onChange={handleChange}
+              placeholder="Fecha de la Cita"
+              className="w-full bg-transparent border-b border-primary-foreground/20 pb-3 text-sm tracking-wide text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary-foreground/50 transition-colors"
+            />
+          </div>
+          <div>
+            <input
               type="text"
               name="direccion"
               value={form.direccion}
@@ -57,6 +68,7 @@ const AppointmentSection = () => {
             />
           </div>
 
+
           <div className="pt-6">
             <button
               type="button"
@@ -64,6 +76,10 @@ const AppointmentSection = () => {
             >
               Solicitar Cita
             </button>
+            <p className="mt-6 text-[10px] text-center tracking-wide text-primary-foreground/40">
+              Citas privadas únicamente con previa coordinación
+            </p>
+
           </div>
         </div>
       </div>
@@ -71,10 +87,11 @@ const AppointmentSection = () => {
       {/* Footer */}
       <footer className="border-t border-primary-foreground/10 px-6 py-8">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] tracking-wide uppercase text-primary-foreground/40">
-          <span>© 2024 LAO Private House</span>
+          <span>© 2026 Lao - Sastreria Privada</span>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-primary-foreground/60 transition-colors">Instagram</a>
-            <a href="#" className="hover:text-primary-foreground/60 transition-colors">Legal</a>
+            <a href="https://www.instagram.com/laoblazers/" target="_blank" className="hover:text-lao-gold/60 transition-colors">Instagram</a>
+            <a href="https://wa.me/8299152598" target="_blank" className="hover:text-lao-gold/60 transition-colors">Whatsapp</a>
+            <a href="mailto:info@laoblazers.com" target="_blank" className="hover:text-lao-gold/60 transition-colors">E-mail</a>
           </div>
         </div>
       </footer>
